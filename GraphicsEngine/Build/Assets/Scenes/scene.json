@@ -75,6 +75,19 @@
           "model": "Models/flight-helmet/FlightHelmet.gltf"
         }
       ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/cube.obj",
+          "materials": [
+            "Materials/Skybox.instance.json"
+          ]
+        }
+      ]
     }
   ]
 }

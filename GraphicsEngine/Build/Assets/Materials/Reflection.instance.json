@@ -1,0 +1,5 @@
+{
+	"type": "material_instance",
+	"material": "Materials/reflection.material.json",
+	"tiling": [ 1, 1 ]
+}

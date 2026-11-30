@@ -72,6 +72,36 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Reflection",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "pos": [ -2, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "Materials/Reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Refraction",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "pos": [ 2, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/sphere.obj",
+          "materials": [ "Materials/Refraction.instance.json" ]
+        }
+      ]
     }
   ]
 }

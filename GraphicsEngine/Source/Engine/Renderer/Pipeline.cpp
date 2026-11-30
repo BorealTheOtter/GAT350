@@ -20,15 +20,7 @@ namespace sr
 		std::array colorTargetDescriptions{
 			SDL_GPUColorTargetDescription{
 				.format = SDL_GetGPUSwapchainTextureFormat(m_gpuDevice, window),
-				.blend_state = SDL_GPUColorTargetBlendState{
-					.src_color_blendfactor = SDL_GPU_BLENDFACTOR_SRC_ALPHA,
-					.dst_color_blendfactor = SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA,
-					.color_blend_op = SDL_GPU_BLENDOP_ADD,
-					.src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE,
-					.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO,
-					.alpha_blend_op = SDL_GPU_BLENDOP_ADD,
-					.enable_blend = true
-				}
+				.blend_state = m_settings.blend
 			}
 		};
 
@@ -50,19 +42,11 @@ namespace sr
 			},
 
 			// how vertices are assembled into shapes, every 3 vertices form one triangle
-			.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST, // todo: SDL_GPU_PRIMITIVETYPE_...
+			.primitive_type = m_settings.primitiveType, // todo: SDL_GPU_PRIMITIVETYPE_...
 
 			// controls how triangles are turned into pixels
-			.rasterizer_state = SDL_GPURasterizerState{
-				.fill_mode = SDL_GPU_FILLMODE_FILL, // todo: fill the triangles solid (SDL_GPU_FILLMODE_...)
-				.cull_mode = SDL_GPU_CULLMODE_FRONT, // todo: skip drawing back-facing triangles (SDL_GPU_CULLMODE_...)
-				.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE // todo: front faces have counter clockwise winding (SDL_GPU_FRONTFACE_...)
-			},
-			.depth_stencil_state = SDL_GPUDepthStencilState{
-				.compare_op = SDL_GPU_COMPAREOP_LESS_OR_EQUAL,
-				.enable_depth_test = true,
-				.enable_depth_write = true
-			},
+			.rasterizer_state = m_settings.rasterizer,
+			.depth_stencil_state = m_settings.depthStencil,
 			// the render targets this pipeline draws into, uses the color target array from above
 			.target_info = SDL_GPUGraphicsPipelineTargetInfo{
 				.color_target_descriptions = colorTargetDescriptions.data(),
@@ -111,8 +95,34 @@ namespace sr
 			// add the attribute to m_vertexAttributes
 			m_vertexAttributes.push_back(attribute);
 		}
-		//void Pipeline::AddIndexBuffer()
-		//{
 
-		//}
+
+		void Pipeline::Read(const json::value_t& value)
+		{
+			JSON_READ_NAME(value, "depth_test", m_settings.depthStencil.enable_depth_test);
+			JSON_READ_NAME(value, "depth_write", m_settings.depthStencil.enable_depth_write);
+
+			// cull mode
+			std::string cullMode = "back";
+			JSON_READ_NAME(value, "cull_mode", cullMode);
+
+			if (cullMode == "back") m_settings.rasterizer.cull_mode = SDL_GPU_CULLMODE_BACK;
+			else if (cullMode == "front") m_settings.rasterizer.cull_mode = SDL_GPU_CULLMODE_FRONT;
+			else if (cullMode == "none") m_settings.rasterizer.cull_mode = SDL_GPU_CULLMODE_NONE;
+
+			// fill mode
+			std::string fillMode = "fill";
+			JSON_READ_NAME(value, "fill_mode", fillMode);
+
+			if (fillMode == "fill") m_settings.rasterizer.fill_mode = SDL_GPU_FILLMODE_FILL;
+			else if (fillMode == "line") m_settings.rasterizer.fill_mode = SDL_GPU_FILLMODE_LINE;
+
+			// depth comparison
+			std::string depthCompare = "less";
+			JSON_READ_NAME(value, "depth_compare", depthCompare);
+
+			if (depthCompare == "less") m_settings.depthStencil.compare_op = SDL_GPU_COMPAREOP_LESS;
+			else if (depthCompare == "less_equal") m_settings.depthStencil.compare_op = SDL_GPU_COMPAREOP_LESS_OR_EQUAL;
+			else if (depthCompare == "always") m_settings.depthStencil.compare_op = SDL_GPU_COMPAREOP_ALWAYS;
+		}
 	}

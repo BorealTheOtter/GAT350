@@ -1,0 +1,6 @@
+{
+	"type": "material",
+	"vertex_shader": "Shaders/reflection.vert",
+	"fragment_shader": "Shaders/cubemap.frag",
+	"textures": []
+}

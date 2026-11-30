@@ -1,0 +1,5 @@
+{
+	"type": "material_instance",
+	"material": "Materials/refraction.material.json",
+	"tiling": [ 1, 1 ]
+}

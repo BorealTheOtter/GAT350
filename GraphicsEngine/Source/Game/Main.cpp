@@ -13,8 +13,8 @@ int main()
     Engine::Get().Initialize();
 
     Scene scene;
-    //scene.Load("Scenes/scene-skybox.json");
-    scene.Load("Scenes/scene.json");
+    scene.Load("Scenes/scene-skybox.json");
+    //scene.Load("Scenes/scene.json");
     auto& renderer = Engine::Get().GetRenderer();
 
    

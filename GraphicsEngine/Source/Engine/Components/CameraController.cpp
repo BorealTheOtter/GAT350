@@ -42,7 +42,7 @@ namespace sr {
         if (glm::length2(direction) > 0.0f) {
             direction = glm::normalize(direction);
         }
-        m_owner->SetPosition(m_owner->GetTransform().pos + (direction * dt));
+        m_owner->SetPosition(m_owner->GetTransform().pos + (direction * dt * m_speed));
 
 	}
     void CameraController::Read(const json::value_t& value)

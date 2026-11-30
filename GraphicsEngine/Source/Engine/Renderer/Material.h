@@ -20,6 +20,8 @@ namespace sr
 
 		glm::vec2 tiling{ 1.0f };
 		glm::vec2 offset{ 0.0f };
+
+		glm::vec4 params{1.0f};
 	};
 
 	class Material : public Resource

@@ -208,6 +208,10 @@
     <None Include="..\..\Build\Assets\Materials\phong.material.json" />
     <None Include="..\..\Build\Assets\Materials\phong_default.material.json" />
     <None Include="..\..\Build\Assets\Materials\phong_normal.material.json" />
+    <None Include="..\..\Build\Assets\Materials\Reflection.instance.json" />
+    <None Include="..\..\Build\Assets\Materials\reflection.material.json" />
+    <None Include="..\..\Build\Assets\Materials\Refraction.instance.json" />
+    <None Include="..\..\Build\Assets\Materials\refraction.material.json" />
     <None Include="..\..\Build\Assets\Materials\Skybox.instance.json" />
     <None Include="..\..\Build\Assets\Materials\skybox.material.json" />
     <None Include="..\..\Build\Assets\Models\flight-helmet\FlightHelmet.gltf" />

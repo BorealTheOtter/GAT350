@@ -69,5 +69,17 @@
     <None Include="..\..\Build\Assets\Scenes\scene-skybox.json">
       <Filter>Scenes</Filter>
     </None>
+    <None Include="..\..\Build\Assets\Materials\reflection.material.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\Materials\refraction.material.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\Materials\Reflection.instance.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\Materials\Refraction.instance.json">
+      <Filter>Materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

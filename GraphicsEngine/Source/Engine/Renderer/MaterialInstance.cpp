@@ -132,6 +132,8 @@ namespace sr
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling),0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset),0.1f);
+		ImGui::SliderFloat("Refractive Index", &m_data.params[0], 1.0f, 3.0f);
+		
 		ImGui::Separator();
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");
 		for (auto& texture : m_textures)
