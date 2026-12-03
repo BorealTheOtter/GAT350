@@ -10,7 +10,9 @@ namespace sr
 
 	void CameraComponent::Start()
 	{
-		aspectRatio = (float)Engine::Get().GetRenderer().GetWidth() / (float)Engine::Get().GetRenderer().GetHeight();
+		if (aspectRatio == -1.0f) {
+			aspectRatio = (float)Engine::Get().GetRenderer().GetWidth() / (float)Engine::Get().GetRenderer().GetHeight();
+		}
 	}
 
 	void CameraComponent::Update(float dt)
@@ -32,6 +34,7 @@ namespace sr
 		JSON_READ(value, fov);
 		JSON_READ(value, nearPlane);
 		JSON_READ(value, farPlane);
+		JSON_READ(value, aspectRatio);
 	}
 	void CameraComponent::UpdateGui()
 	{

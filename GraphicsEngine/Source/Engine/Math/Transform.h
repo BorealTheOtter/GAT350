@@ -60,8 +60,9 @@ namespace sr
 		void Read(const json::value_t& value) {
 			JSON_READ_REQ(value, pos);
 
-			glm::vec3 euler;
+			glm::vec3 euler{ 0.0 };
 			JSON_READ_NAME_REQ(value, "rot", euler);
+			SetRotation(euler);
 			JSON_READ_REQ(value, scale);
 
 		}

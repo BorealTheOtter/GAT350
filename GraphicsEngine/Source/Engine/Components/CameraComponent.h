@@ -20,7 +20,7 @@ namespace sr
 		void UpdateGui() override;
 
 	public:
-		float aspectRatio{(16.0f / 9.0f)};
+		float aspectRatio{-1.0f};
 		float fov{ 70.0f };
 		float nearPlane{ 0.001f };
 		float farPlane{ 300.0f };

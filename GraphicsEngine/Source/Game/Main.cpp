@@ -1,4 +1,9 @@
 #include "Engine.h"
+#include "Renderer/Texture.h"
+
+//#define RTT
+#define POST_PROCESS
+
 using namespace sr;
 
 //UNIFORMS
@@ -11,11 +16,22 @@ int main()
 
     //INITIALIZE
     Engine::Get().Initialize();
+    auto& renderer = Engine::Get().GetRenderer();
+
+    auto colorTexture = std::make_shared<Texture>();
+    colorTexture->Create(renderer.GetWidth(), renderer.GetHeight(), SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM, SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER, renderer);
+
+    Resources().AddResource("render_texture", colorTexture);
+
+    auto depthTexture = std::make_shared<Texture>();
+    depthTexture->Create(renderer.GetWidth(), renderer.GetHeight(),SDL_GPU_TEXTUREFORMAT_D32_FLOAT,SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,renderer);
+
+    
 
     Scene scene;
     scene.Load("Scenes/scene-skybox.json");
     //scene.Load("Scenes/scene.json");
-    auto& renderer = Engine::Get().GetRenderer();
+    
 
    
 
@@ -48,13 +64,56 @@ int main()
         Engine::Get().GetEditor().Update(scene);
 
         //RENDER
-        renderer.BeginFrame();
-        scene.Draw(renderer);
+#ifdef RTT
+        if (renderer.BeginFrame())
+        {
+            //render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("RTT")->SetActive(false);
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
 
-        renderer.EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            //render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("RTT")->SetActive(true);
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
 
-        renderer.EndFrame();
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif defined(POST_PROCESS)
+        if (renderer.BeginFrame())
+        {
+            //render to texture
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            //render to screen
+            renderer.BeginRenderPass();
+            scene.GetActorByName("PostProcess")->Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+
+            renderer.EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
+
+            renderer.EndFrame();
+        }
+#endif
         }
         //SHUTDOWN
     Engine::Get().Shutdown();

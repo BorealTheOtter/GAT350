@@ -81,5 +81,14 @@
     <None Include="..\..\Build\Assets\Materials\Refraction.instance.json">
       <Filter>Materials</Filter>
     </None>
+    <None Include="..\..\Build\Assets\Materials\RTT.instance.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\Materials\Postprocess.instance.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\Materials\postprocess.material.json">
+      <Filter>Materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

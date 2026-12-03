@@ -20,7 +20,7 @@ namespace sr {
 
 		void UpdateGui() override;
 
-		template<typename T>
+		template<typename T = Actor>
 		T* GetActorByName(const std::string& name);
 
 		template<typename T>

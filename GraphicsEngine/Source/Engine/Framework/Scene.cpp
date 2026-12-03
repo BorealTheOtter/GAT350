@@ -47,8 +47,12 @@ namespace sr {
 		
 		FrameUniform fu{};
 
-		auto camera = GetActorByName<Actor>("Camera");
-		if (camera) {
+		auto cameras = GetActorsByTag<Actor>("Camera");
+
+		
+		for (auto camera : cameras) {
+			if (!camera->IsActive()) continue;
+
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent) {
 				fu.camPos = camera->GetTransform().pos;
@@ -58,6 +62,8 @@ namespace sr {
 
 				renderer.SetVertexUniform(UniformSlot::Frame, &fu, sizeof(fu));
 				renderer.SetFragmentUniform(UniformSlot::Frame, &fu, sizeof(fu));
+
+				break;
 			}
 		}
 
