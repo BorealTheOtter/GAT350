@@ -24,7 +24,7 @@ namespace sr {
 	{
 		for (auto& actor : m_actors)
 		{
-			if (actor && actor->IsActive()) { actor->Update(dt, width, height); }
+			actor->Update(dt, width, height);
 		}
 
 		for (auto& actor : m_actors)

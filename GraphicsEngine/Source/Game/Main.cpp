@@ -1,8 +1,8 @@
 #include "Engine.h"
 #include "Renderer/Texture.h"
 
-//#define RTT
-#define POST_PROCESS
+#define RTT
+//#define POST_PROCESS
 
 using namespace sr;
 
@@ -65,27 +65,29 @@ int main()
 
         //RENDER
 #ifdef RTT
-        if (renderer.BeginFrame())
-        {
-            //render to texture
-            scene.GetActorByName("CameraA")->SetActive(false);
-            scene.GetActorByName("CameraB")->SetActive(true);
-            scene.GetActorByName("RTT")->SetActive(false);
-            renderer.BeginRenderPass(*colorTexture, *depthTexture);
-            scene.Draw(renderer);
-            renderer.EndRenderPass();
+            if (renderer.BeginFrame())
+            {
+                // render to texture
+                scene.GetActorByName("CameraA")->SetActive(false);
+                scene.GetActorByName("CameraB")->SetActive(true);
+                scene.GetActorByName("RTTCube")->SetActive(false);
 
-            //render to screen
-            scene.GetActorByName("CameraA")->SetActive(true);
-            scene.GetActorByName("CameraB")->SetActive(false);
-            scene.GetActorByName("RTT")->SetActive(true);
-            renderer.BeginRenderPass();
-            scene.Draw(renderer);
-            renderer.EndRenderPass();
+                renderer.BeginRenderPass(*colorTexture, *depthTexture);
+                scene.Draw(renderer);
+                Engine::Get().GetRenderer().EndRenderPass();
 
-            Engine::Get().GetEditor().Draw(renderer);
-            renderer.EndFrame();
-        }
+                // render to screen
+                scene.GetActorByName("CameraA")->SetActive(true);
+                scene.GetActorByName("CameraB")->SetActive(false);
+                scene.GetActorByName("RTTCube")->SetActive(true);
+
+                renderer.BeginRenderPass();
+                scene.Draw(renderer);
+                Engine::Get().GetRenderer().EndRenderPass();
+
+                Engine::Get().GetEditor().Draw(renderer);
+                renderer.EndFrame();
+            }
 #elif defined(POST_PROCESS)
         if (renderer.BeginFrame())
         {

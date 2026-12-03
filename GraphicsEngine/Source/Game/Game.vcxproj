@@ -220,6 +220,7 @@
     <None Include="..\..\Build\Assets\Models\flight-helmet\FlightHelmet.gltf" />
     <None Include="..\..\Build\Assets\Models\Mayu\Mayu.gltf" />
     <None Include="..\..\Build\Assets\Scenes\scene-skybox.json" />
+    <None Include="..\..\Build\Assets\Scenes\scene-skyboxpost_process.json" />
     <None Include="..\..\Build\Assets\Scenes\scene.json" />
     <None Include="..\..\Build\Assets\Scenes\scene2.json" />
   </ItemGroup>

@@ -90,5 +90,8 @@
     <None Include="..\..\Build\Assets\Materials\postprocess.material.json">
       <Filter>Materials</Filter>
     </None>
+    <None Include="..\..\Build\Assets\Scenes\scene-skyboxpost_process.json">
+      <Filter>Scenes</Filter>
+    </None>
   </ItemGroup>
 </Project>
