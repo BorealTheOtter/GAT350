@@ -1,21 +1,7 @@
 #include "Renderer.h"
-#include "Framebuffer.h"
-#include "Camera.h"
+#include "Scene.h"
 
 #include <cstdlib>
-
-glm::vec3 RayColor(const Ray& ray)
-{
-    // TODO: Normalize the ray direction.
-    glm::vec3 normalized = glm::normalize(ray.direction);
-    // TODO: Remap the vertical direction to a range of 0 to 1.
-    float t = (normalized.y + 1) * 0.5;
-    // TODO: Define the white and sky blue colors.
-    glm::vec3 white{ 1,1,1 };
-    glm::vec3 blue{ 0.5,0.7,1 };
-    // TODO: Return the interpolated color.
-    return glm::mix(white,blue,t);
-}
 
 int main(int argc, char* argv[])
 {
@@ -27,6 +13,8 @@ int main(int argc, char* argv[])
     Camera camera(aspectRatio);
 
     Renderer renderer;
+
+    Scene scene;
 
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {
@@ -58,20 +46,7 @@ int main(int argc, char* argv[])
         // Clear the framebuffer to black.
         framebuffer.Clear();
 
-        for (int y = 0; y < HEIGHT; y++)
-        {
-            for (int x = 0; x < WIDTH; x++)
-            {
-                // TODO: Convert pixel coordinates to UV coordinates.
-                glm::vec2 uv{ (x + 0.5f) / WIDTH, 1 - ((y + 0.5f) / HEIGHT) };
-                // TODO: Generate a ray using the camera.
-                Ray r = camera.GetRay(uv);
-                // TODO: Calculate the color returned by the ray.
-                glm::vec3 color = RayColor(r);
-                // TODO: Set the framebuffer pixel to the color.
-                framebuffer.SetPixel(x, y, color);
-            }
-        }
+        scene.Render(framebuffer, camera);
 
         // Upload the pixel data to the SDL texture.
         framebuffer.Update();
