@@ -9,6 +9,14 @@ struct Ray
 	Ray() = default;
 	Ray(const glm::vec3& o, const glm::vec3& d) { origin = o; direction = d;}
 
-	glm::vec3 at(const float& t) { return origin + t*direction; }
-	glm::vec3 operator * (const float& t) { return origin + t * direction;}
+	glm::vec3 at(float t) const { return origin + t * direction; }
+	glm::vec3 operator * (float t) const { return origin + t * direction; }
+};
+
+struct HitRecord
+{
+	glm::vec3 point;
+	glm::vec3 normal;
+	float t;
+	glm::vec3 color;
 };

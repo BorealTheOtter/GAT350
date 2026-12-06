@@ -1,5 +1,6 @@
 #include "Renderer.h"
 #include "Scene.h"
+#include "Sphere.h"
 
 #include <cstdlib>
 
@@ -15,6 +16,22 @@ int main(int argc, char* argv[])
     Renderer renderer;
 
     Scene scene;
+
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 0, 0, -5 },
+        1.0f,
+        glm::vec3{ 1, 0, 0 }
+    ));
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ 1, 0, -2 },
+        1.0f,
+        glm::vec3{ 0, 1, 0 }
+    ));
+    scene.AddObject(std::make_unique<Sphere>(
+        glm::vec3{ -2,1, -3 },
+        1.0f,
+        glm::vec3{ 0, 0, 1 }
+    ));
 
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {
