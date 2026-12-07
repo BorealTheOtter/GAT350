@@ -128,15 +128,56 @@ namespace sr
 	}
 	void MaterialInstance::UpdateGui()
 	{
+		switch (m_material->GetMaterialType()) {
+		case MaterialType::Lit: {
+			break;
+		}
+		case MaterialType::Unlit: {
+			break;
+		}
+		case MaterialType::PostProcess: {
+			ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+			ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+			ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+			ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
+			ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+			ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
+			ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
+			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
+			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
+			break;
+		}
+		case MaterialType::Skybox: {
+			break;
+		}
+		case MaterialType::Reflection: {
+			break;
+		}
+		case MaterialType::Refraction: {
+			ImGui::SliderFloat("Refractive Index", &m_data.params[0], 1.0f, 3.0f);
+			break;
+		}
+		}
+
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2,1024);
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling),0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset),0.1f);
-		ImGui::SliderFloat("Refractive Index", &m_data.params[0], 1.0f, 3.0f);
+		
 
 		ImGui::DragFloat("Param 2", &m_data.params[1], 0.1f,0.0f);
+
+		ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+		ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+		ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+		ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
+		ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+		ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
+		ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
+		ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
+		ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
 		
 		ImGui::Separator();
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");

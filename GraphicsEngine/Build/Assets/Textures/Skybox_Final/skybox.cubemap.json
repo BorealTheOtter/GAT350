@@ -1,0 +1,10 @@
+{
+	"faces": [
+		"Textures/Skybox_Final/posx.jpg",
+		"Textures/Skybox_Final/negx.jpg",
+		"Textures/Skybox_Final/posy.jpg",
+		"Textures/Skybox_Final/negy.jpg",
+		"Textures/Skybox_Final/posz.jpg",
+		"Textures/Skybox_Final/negz.jpg"
+	]
+}

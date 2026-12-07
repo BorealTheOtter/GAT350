@@ -1,8 +1,8 @@
 #include "Engine.h"
 #include "Renderer/Texture.h"
 
-#define RTT
-//#define POST_PROCESS
+//#define RTT
+#define POST_PROCESS
 
 using namespace sr;
 
@@ -29,8 +29,8 @@ int main()
     
 
     Scene scene;
-    scene.Load("Scenes/scene-skybox.json");
-    //scene.Load("Scenes/scene.json");
+    //scene.Load("Scenes/scene-final.json");
+    scene.Load("Scenes/scene-skybox-postprocess.json");
     
 
    

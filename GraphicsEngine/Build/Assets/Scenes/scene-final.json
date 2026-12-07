@@ -1,0 +1,182 @@
+{
+  "actors": [
+    {
+      "name": "CameraA",
+      "type": "Actor",
+      "tag": "Camera",
+      "prototype": false,
+      "transform": {
+        "pos": [ 0, 1, 2 ],
+        "rot": [ 0.0, 0.0, 0.0 ],
+        "scale": [ 1.0, 1.0, 1.0 ]
+      },
+      "active": true,
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "nearPlane": 0.001,
+          "farPlane": 300
+        },
+        {
+          "type": "CameraController",
+          "speed": 3,
+          "sensitivity": 0.2
+        }
+      ]
+    },
+    {
+      "name": "Light1",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "pos": [ 0, 0, 0 ],
+        "rot": [ -60.0, 30.0, 0.0 ],
+        "scale": [ 1.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "directional",
+          "color": [ 0.5, 0.5, 0.5, 1.0 ]
+        }
+      ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/cube.obj",
+          "materials": [
+            "Materials/Skybox-Final.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Floor",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 0, 0 ],
+        "rot": [ 0.0, 0.0, 0.0 ],
+        "scale": [ 4.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/plane.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wall_B",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 5, 5 ],
+        "rot": [ 90.0, 180.0, 0.0 ],
+        "scale": [ 4.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/plane.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wall_F",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 5, -5 ],
+        "rot": [ 90.0, 0.0, 0.0 ],
+        "scale": [ 4.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/plane.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wall_R",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 20, 5, 0 ],
+        "rot": [ 90.0, 270.0, 0.0 ],
+        "scale": [ 1.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/plane.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wall_L",
+      "type": "Actor",
+      "transform": {
+        "pos": [ -20, 5, 0 ],
+        "rot": [ 90.0, 90.0, 0.0 ],
+        "scale": [ 1.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/plane.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pedestal",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 1, -3.5 ],
+        "rot": [ 0.0, 0.0, 0.0 ],
+        "scale": [ 0.6, 2.0, 0.6 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/cube.obj",
+          "materials": [
+            "Materials/Lava.normal.instance.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FlightHelmet",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 2, -3.5 ],
+        "rot": [ 0.0, 0.0, 0.0 ],
+        "scale": [ 1.0, 1.0, 1.0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "Models/flight-helmet/FlightHelmet.gltf"
+        }
+      ]
+    }
+  ]
+}

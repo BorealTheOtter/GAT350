@@ -49,6 +49,7 @@ namespace sr {
 
 		auto cameras = GetActorsByTag<Actor>("Camera");
 
+		fu.time = Engine::Get().GetTime().GetTime();
 		
 		for (auto camera : cameras) {
 			if (!camera->IsActive()) continue;
