@@ -1,40 +1,40 @@
 #include "Scene.h"
+#include "Random.h"
 
-void Scene::Render(Framebuffer& framebuffer, Camera& camera)
+void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t sampleCount)
 {
+    // Make sure there is at least one sample.
+    sampleCount = (sampleCount > 0) ? sampleCount : 1;
+
     for (int y = 0; y < framebuffer.GetHeight(); y++)
     {
         for (int x = 0; x < framebuffer.GetWidth(); x++)
         {
-            // Convert pixel coordinates to UV coordinates.
-            glm::vec2 uv{ (x + 0.5f) / framebuffer.GetWidth(), 1 - ((y + 0.5f) / framebuffer.GetHeight()) };
-            // Generate a ray using the camera.
-            Ray r = camera.GetRay(uv);
+            // Accumulate the color contributions for this pixel.
+            glm::vec3 color{ 0.0f, 0.0f, 0.0f };
 
-            HitRecord h;
-            bool intersection = false;
-            float closestT = 1000.0f;
+            for (size_t i = 0; i < sampleCount; i++)
+            {
+                // Get a random location within the pixel for this sample.
+                glm::vec2 offset{ Random::GetFloat(), Random::GetFloat()};
 
-            for (const auto& o : m_objects) {
-                if (o->Hit(r, 0.0f, closestT, h)) {
-                    closestT = h.t;
-                    intersection = true;
-                    continue;
-                }
+                // Convert pixel coordinates to normalized UV coordinates.
+                float u = (x + offset.x) / framebuffer.GetWidth();
+                float v = 1.0f - ((y + offset.y) / framebuffer.GetHeight());
+                glm::vec2 uv{ u, v };
 
+                // Generate a ray from the camera through the viewport.
+                Ray ray = camera.GetRay(uv);
+
+                // Trace the ray and add its color to the pixel's accumulated color.
+                color += Trace(ray);
             }
 
-            glm::vec3 color{ 0,0,0 };
+            // Average the accumulated sample colors.
+            glm::vec3 pixelColor = glm::vec3(color.r / sampleCount, color.g/sampleCount, color.b / sampleCount);
 
-            // TODO: Calculate the color returned by the ray.
-            if (intersection) {
-                color = h.color;
-            }
-            else {
-                color = GetSkyColor(r);
-            }
-            // Set the framebuffer pixel to the color.
-            framebuffer.SetPixel(x, y, color);
+            // Set the framebuffer pixel.
+            framebuffer.SetPixel(x, y, pixelColor);
         }
     }
 }
@@ -49,7 +49,26 @@ glm::vec3 Scene::GetSkyColor(const Ray& ray) const
     // Normalize the ray direction.
     glm::vec3 normalized = glm::normalize(ray.direction);
     // Remap the vertical direction to a range of 0 to 1.
-    float t = (normalized.y + 1) * 0.5;
+    float t = (normalized.y + 1) * 0.5f;
     // Return the interpolated color.
     return glm::mix(m_skyBottom, m_skyTop, t);
+}
+
+glm::vec3 Scene::Trace(const Ray& ray)
+{
+
+    HitRecord h;
+    bool intersection = false;
+    float closestT = std::numeric_limits<float>::infinity();
+
+    for (const auto& o : m_objects) {
+        if (o->Hit(ray, 0.01f, closestT, h)) {
+            closestT = h.t;
+            intersection = true;
+            continue;
+        }
+
+    }
+
+    return (intersection) ? h.color : GetSkyColor(ray);
 }

@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include "Scene.h"
 #include "Sphere.h"
+#include "Plane.h"
 
 #include <cstdlib>
 
@@ -33,6 +34,8 @@ int main(int argc, char* argv[])
         glm::vec3{ 0, 0, 1 }
     ));
 
+    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0, }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0, 1, 1 }));
+
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {
         SDL_Log("Renderer initialization failed: %s", SDL_GetError());
@@ -40,6 +43,8 @@ int main(int argc, char* argv[])
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
+
+    scene.Render(framebuffer, camera, 50);
 
     bool quit = false;
 
@@ -61,9 +66,7 @@ int main(int argc, char* argv[])
             break;
 
         // Clear the framebuffer to black.
-        framebuffer.Clear();
-
-        scene.Render(framebuffer, camera);
+        //framebuffer.Clear();
 
         // Upload the pixel data to the SDL texture.
         framebuffer.Update();

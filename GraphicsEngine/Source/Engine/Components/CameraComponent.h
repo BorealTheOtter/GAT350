@@ -5,6 +5,11 @@ namespace sr
 {
 	class CameraComponent : public RendererComponent
 	{
+		enum class ProjectionType {
+			Perspective,
+			Orthographic
+		};
+
 	public:
 		CLASS_PROTOTYPE(CameraComponent)
 
@@ -27,5 +32,9 @@ namespace sr
 	private:
 		glm::mat4x4 m_view;
 		glm::mat4x4 m_projection;
+
+		float m_size{ 5.0f };
+
+		ProjectionType m_projectionType = ProjectionType::Perspective;
 	};
 }
