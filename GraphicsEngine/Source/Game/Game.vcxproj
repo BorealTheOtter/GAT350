@@ -199,12 +199,16 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\..\Build\Assets\Materials\brick_long.instance.json" />
+    <None Include="..\..\Build\Assets\Materials\brick_small.instance.json" />
+    <None Include="..\..\Build\Assets\Materials\Floor.instance.json" />
     <None Include="..\..\Build\Assets\Materials\Ground.instance.json" />
     <None Include="..\..\Build\Assets\Materials\Lava.instance.json" />
     <None Include="..\..\Build\Assets\Materials\Lava.normal.instance.json" />
     <None Include="..\..\Build\Assets\Materials\Mayu.instance.json" />
     <None Include="..\..\Build\Assets\Materials\multi.material.json" />
     <None Include="..\..\Build\Assets\Materials\Ogre.normal.instance.json" />
+    <None Include="..\..\Build\Assets\Materials\Pedestal.instance.json" />
     <None Include="..\..\Build\Assets\Materials\phong.material.json" />
     <None Include="..\..\Build\Assets\Materials\phong_default.material.json" />
     <None Include="..\..\Build\Assets\Materials\phong_normal.material.json" />

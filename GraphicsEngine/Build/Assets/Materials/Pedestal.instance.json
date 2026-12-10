@@ -1,0 +1,8 @@
+{
+	"type": "material_instance",
+	"material": "Materials/phong.material.json",
+	"tiling": [ 2, 2 ],
+	"textures": {
+		"base_map": "Textures/pedestal_diffuse.jpg"
+	}
+}

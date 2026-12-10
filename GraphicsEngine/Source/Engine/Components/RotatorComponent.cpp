@@ -3,14 +3,14 @@
 #include "Framework/Actor.h"
 #include "Core/Factory.h"
 
-namespace nu
+namespace sr
 {
 	FACTORY_REGISTER(RotatorComponent)
 
 	void RotatorComponent::Update(float dt)
 	{
 		auto transform = m_owner->GetTransform();
-		transform.rotation *= glm::quat(glm::radians(m_rotation * dt));
+		transform.rot *= glm::quat(glm::radians(m_rotation * dt));
 		m_owner->SetTransform(transform);
 	}
 

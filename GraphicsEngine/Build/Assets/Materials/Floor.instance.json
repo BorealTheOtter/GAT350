@@ -1,0 +1,8 @@
+{
+	"type": "material_instance",
+	"material": "Materials/phong.material.json",
+	"tiling": [ 16, 4 ],
+	"textures": {
+		"base_map": "Textures/floor_diffuse.jpg"
+	}
+}

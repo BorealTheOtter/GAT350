@@ -1,0 +1,10 @@
+{
+	"type": "material_instance",
+	"material": "Materials/phong_normal.material.json",
+	"tiling": [ 4, 4 ],
+	"textures": {
+		"base_map": "Textures/brick_diffuse.png",
+		"specular_map":	"Textures/brick_specular.png",
+		"normal_map":	"Textures/brick_normal.png"
+	}
+}

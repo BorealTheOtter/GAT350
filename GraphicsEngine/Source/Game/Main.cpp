@@ -29,8 +29,8 @@ int main()
     
 
     Scene scene;
-    //scene.Load("Scenes/scene-final.json");
-    scene.Load("Scenes/scene-skybox-postprocess.json");
+    scene.Load("Scenes/scene-final.json");
+    //scene.Load("Scenes/scene-skybox-postprocess.json");
     
 
    
