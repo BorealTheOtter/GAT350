@@ -3,13 +3,16 @@
 #include "Sphere.h"
 #include "Plane.h"
 #include "Material.h"
+#include "Random.h"
 
 #include <cstdlib>
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/color_space.hpp>
 
 int main(int argc, char* argv[])
 {
-    constexpr int WIDTH = 800;
-    constexpr int HEIGHT = 600;
+    constexpr int WIDTH = 1920;
+    constexpr int HEIGHT = 1080;
 
     float aspectRatio = static_cast<float>(WIDTH) / HEIGHT;
 
@@ -20,25 +23,72 @@ int main(int argc, char* argv[])
 
     Scene scene;
 
-    // create dielectric materials
-    auto glassMaterial = std::make_shared<Dielectric>(glm::vec3{ 1.0f, 1.0f, 2.0f }, 2.5f);
-    auto coloredGlassMaterial = std::make_shared<Dielectric>(glm::vec3{ 0.5f, 0.8f, 1.0f }, 1.3f);
+	// add ground plane
+	auto groundMaterial = std::make_shared<Lambertian>(glm::vec3{ 0.5f, 0.5f, 0.5f });
+	scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0.0f, 0.0f, 0.0f }, glm::vec3{ 0.0f, 1.0f, 0.0f }, groundMaterial));
 
-    // create emissive materials
-    auto whiteLightMaterial = std::make_shared<Emissive>(glm::vec3{ 1.0f, 1.0f, 1.0f }, 4.0f);
-    auto redLightMaterial = std::make_shared<Emissive>(glm::vec3{ 2.0f, 0.0f, 0.0f }, 3.0f);
+	for (int a = -11; a < 11; a++)
+	{
+		for (int b = -11; b < 11; b++)
+		{
+			glm::vec3 position{ a + 0.9f * Random::GetFloat(), 0.2f, b + 0.9f * Random::GetFloat() };
 
-    // add dielectric objects
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3.0f, 0.0f, -3.0f }, 2.0f, glassMaterial));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 2.0f, 0.0f, 2.0f }, 1.5f, coloredGlassMaterial));
+			glm::vec3 largeSpherePosition{ 4.0f, 0.2f, 0.0f };
 
-    // add emissive objects
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 3.0f, -3.0f }, 1.5f, whiteLightMaterial));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 3.0f, 1.0f, -1.0f }, 1.0f, redLightMaterial));
+			if (glm::length(position - largeSpherePosition) > 0.9f)
+			{
+				std::shared_ptr<Material> sphereMaterial;
 
-    // add ground plane
-    auto groundMaterial = std::make_shared<Lambertian>(glm::vec3{ 0.5f, 0.5f, 0.5f });
-    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0.0f, -2.0f, 0.0f }, glm::vec3{ 0.0f, 1.0f, 0.0f }, groundMaterial));
+				// use random number for material type
+				float chooseMaterial = Random::GetFloat();
+				if (chooseMaterial < 0.7f)
+				{
+					// diffuse/lambertian material
+					glm::vec3 albedo = glm::rgbColor(glm::vec3{ Random::GetFloat(0.0f, 360.0f), 1.0f, 1.0f });
+
+					sphereMaterial = std::make_shared<Lambertian>(albedo);
+				}
+				else if (chooseMaterial < 0.85f)
+				{
+					// metal/reflective material
+					glm::vec3 albedo{
+						Random::GetFloat(0.5f, 1.0f),
+						Random::GetFloat(0.5f, 1.0f),
+						Random::GetFloat(0.5f, 1.0f)
+					};
+
+					float fuzz = Random::GetFloat(0.0f, 0.5f);
+					sphereMaterial = std::make_shared<Metal>(albedo, fuzz);
+				}
+				else if (chooseMaterial < 0.9f)
+				{
+					// dielectric/clear material
+					glm::vec3 albedo = glm::rgbColor(glm::vec3{ Random::GetFloat(0.0f, 360.0f), 1.0f, 1.0f });
+
+					sphereMaterial = std::make_shared<Dielectric>(albedo, 1.0f);
+				}
+				else
+				{
+					// emissive material (emits light)
+					glm::vec3 albedo = glm::rgbColor(glm::vec3{ Random::GetFloat(0.0f, 360.0f), 1.0f, 1.0f });
+
+					sphereMaterial = std::make_shared<Emissive>(albedo, Random::GetFloat(2.0f, 5.0f));
+				}
+
+				scene.AddObject(std::make_unique<Sphere>(position, 0.2f, sphereMaterial));
+			}
+		}
+	}
+
+	// place large spheres in the scene
+	auto material1 = std::make_shared<Dielectric>(glm::vec3{ 1.0f, 1.0f, 1.0f }, 1.5f);
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0.0f, 1.0f, 0.0f }, 1.0f, material1));
+
+	auto material2 = std::make_shared<Lambertian>(glm::vec3{ 0.4f, 0.2f, 0.1f });
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -4.0f, 1.0f, 0.0f }, 1.0f, material2));
+
+	auto material3 = std::make_shared<Metal>(glm::vec3{ 0.7f, 0.6f, 0.5f }, 0.0f);
+	scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 4.0f, 1.0f, 0.0f }, 1.0f, material3));
 
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {
@@ -48,7 +98,7 @@ int main(int argc, char* argv[])
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
-    scene.Render(framebuffer, camera, 100);
+    scene.Render(framebuffer, camera, 150);
 
     bool quit = false;
 

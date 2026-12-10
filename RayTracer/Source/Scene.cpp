@@ -1,5 +1,7 @@
 #include "Scene.h"
 #include "Random.h"
+#include <string>
+#include <iostream>
 
 void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t sampleCount)
 {
@@ -8,6 +10,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t sampleCount)
 
     for (int y = 0; y < framebuffer.GetHeight(); y++)
     {
+        std::cout << y << std::endl;
         for (int x = 0; x < framebuffer.GetWidth(); x++)
         {
             // Accumulate the color contributions for this pixel.
