@@ -1,5 +1,15 @@
 #include "Camera.h"
 
+void Camera::SetView(const glm::vec3& eye, const glm::vec3& target, const glm::vec3& up)
+{
+    m_eye = eye;
+    m_forward = glm::normalize(target - eye);
+    m_right = glm::normalize(glm::cross(m_forward, up));
+    m_up = glm::normalize(glm::cross(m_right, m_forward));
+
+    CalculateViewport();
+}
+
 Ray Camera::GetRay(const glm::vec2& uv) const
 {
     Ray ray;
@@ -12,7 +22,9 @@ Ray Camera::GetRay(const glm::vec2& uv) const
 
 void Camera::CalculateViewport()
 {
-    float height = 2.0;
+    float theta = glm::radians(m_fov);
+
+    float height = 2.0 * glm::tan(theta * 0.5f);
     float width = height * m_aspectRatio;
 
     m_horizontal = m_right * width;

@@ -4,10 +4,10 @@
 class Sphere : public Object
 {
 public:
-    Sphere(const glm::vec3& position, float radius, const glm::vec3& color) :
-        Object{ position, color },
-        m_radius{ radius }
-    {}
+	Sphere(const glm::vec3& position, float radius, std::shared_ptr<Material> material) :
+		Object{ position, material },
+		m_radius{ radius }
+	{}
 
     bool Hit(const Ray& ray, float tMin, float tMax, HitRecord& hit) const override;
 

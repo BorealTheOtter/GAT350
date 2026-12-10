@@ -27,7 +27,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t sampleCount)
                 Ray ray = camera.GetRay(uv);
 
                 // Trace the ray and add its color to the pixel's accumulated color.
-                color += Trace(ray);
+                color += Trace(ray, 5);
             }
 
             // Average the accumulated sample colors.
@@ -54,21 +54,35 @@ glm::vec3 Scene::GetSkyColor(const Ray& ray) const
     return glm::mix(m_skyBottom, m_skyTop, t);
 }
 
-glm::vec3 Scene::Trace(const Ray& ray)
+glm::vec3 Scene::Trace(const Ray& r, size_t depth)
 {
+    if (depth == 0) return { 0.0f, 0.0f, 0.0f };
 
-    HitRecord h;
-    bool intersection = false;
-    float closestT = std::numeric_limits<float>::infinity();
+    // find the closest object intersected by this ray
+    HitRecord record;
+    bool hit = false;
+    float closest = std::numeric_limits<float>::infinity();
 
-    for (const auto& o : m_objects) {
-        if (o->Hit(ray, 0.01f, closestT, h)) {
-            closestT = h.t;
-            intersection = true;
-            continue;
+    for (auto& object : m_objects)
+    {
+        if (object->Hit(r, 0.01f, closest, record))
+        {
+            closest = record.t;
+            hit = true;
         }
-
     }
 
-    return (intersection) ? h.color : GetSkyColor(ray);
+    // get color from ray
+    if (hit)
+    {
+        glm::vec3 attenuation;
+        Ray scatter;
+
+        if (record.material->Scatter(r, record, attenuation, scatter))
+            return attenuation * Trace(scatter, depth - 1);
+
+        return record.material->GetEmission();
+    }
+
+    return GetSkyColor(r);
 }
